@@ -1,30 +1,71 @@
 import { sansAccents } from "../../../outils.js";
 
+// Les mots à recopier, rangés par thème pour s'y retrouver.
+// Tout en minuscules (l'affichage les met en majuscules).
+// Les accents sont permis : la personne peut taper sans accent.
 const MOTS = [
+  // Se présenter
   "bonjour",
-  "bus",
-  "voiture",
+  "merci",
+  "oui",
+  "non",
+  "nom",
+  "prénom",
+  "femme",
+  "homme",
+  "âge",
+  "adresse",
+  "téléphone",
+  "signature",
+  // La famille
   "maman",
   "papa",
   "enfant",
-  "femme",
-  "homme",
-  "veuve",
+  "bébé",
+  // En ville
+  "rue",
+  "maison",
+  "école",
+  "mairie",
+  "parc",
+  "gare",
+  "bus",
+  "tram",
+  "métro",
+  "voiture",
+  // Le temps
   "jour",
   "nuit",
-  "demain",
+  "matin",
+  "soir",
   "hier",
+  "demain",
+  // Les animaux
   "chat",
   "chien",
+  // Les lieux
   "lyon",
   "villeurbanne",
-  "jardin",
-  "canal",
-  "nom",
-  "prénom",
   "france",
-  "adresse",
-  "maison",
+  // La santé
+  "médecin",
+  "docteur",
+  "pharmacie",
+  "hôpital",
+  // Les courses
+  "pain",
+  "eau",
+  "lait",
+  "fruit",
+  "magasin",
+  "prix",
+  "euro",
+  // Les démarches
+  "travail",
+  "papier",
+  "poste",
+  "banque",
+  "date",
 ];
 
 const modele = document.getElementById("modele");
