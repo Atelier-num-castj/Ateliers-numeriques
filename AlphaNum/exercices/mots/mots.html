@@ -40,11 +40,18 @@
       </div>
     </header>
     <main>
-      <p class="consigne"><span aria-hidden="true">⌨️</span> Écris le mot :</p>
+      <div class="instructions">
+        <h3 class="sous-titre">Apprendre à écrire des mots</h3>
+        <div class="trait"></div>
+      </div>
+      <p class="consigne" id="consigne">
+        <span aria-hidden="true">⌨️</span> Écris le mot&nbsp;:
+      </p>
       <div class="modele" id="modele"></div>
       <input
         type="text"
         id="reponse"
+        aria-labelledby="consigne modele"
         autocomplete="off"
         spellcheck="false"
         autofocus

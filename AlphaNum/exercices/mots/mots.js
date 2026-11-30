@@ -68,10 +68,16 @@ const MOTS = [
   "date",
 ];
 
+// Durées, en millisecondes
+const DUREE_SECOUSSE = 400; // la case tremble après une mauvaise lettre
+const DUREE_BRAVO = 1000; // « ✓ Bravo ! » reste affiché avant le mot suivant
+
 const modele = document.getElementById("modele");
 const reponseMot = document.getElementById("reponse");
 const compteur = document.getElementById("compteur");
 let score = 0;
+let minuteurSecousse = null; // pour pouvoir annuler la fin de la secousse
+let minuteurMotSuivant = null; // pour pouvoir annuler le passage au mot suivant
 
 let motActuel = modele.textContent;
 let motsRestants = [...MOTS];
@@ -128,9 +134,10 @@ reponseMot.addEventListener("input", () => {
     reponseMot.value = dernierValide;
     reponseMot.classList.add("invalide");
     majLettres();
-    setTimeout(() => {
+    clearTimeout(minuteurSecousse);
+    minuteurSecousse = setTimeout(() => {
       reponseMot.classList.remove("invalide");
-    }, 400);
+    }, DUREE_SECOUSSE);
     return;
   }
 
@@ -145,12 +152,12 @@ reponseMot.addEventListener("input", () => {
     reponseMot.classList.add("valide");
     score++;
     compteur.textContent = score;
-    setTimeout(() => {
+    minuteurMotSuivant = setTimeout(() => {
       reponseMot.classList.remove("valide");
       reponseMot.disabled = false;
       afficherMot();
       reponseMot.focus();
-    }, 1000);
+    }, DUREE_BRAVO);
   }
 });
 
