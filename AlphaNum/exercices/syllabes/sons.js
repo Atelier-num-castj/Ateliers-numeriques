@@ -1,4 +1,5 @@
-const sonsSimples = [
+// Les sons à recopier : syllabes de 2 lettres (niveau « simples »)
+const SONS_SIMPLES = [
   "ba",
   "be",
   "bi",
@@ -74,7 +75,8 @@ const sonsSimples = [
   "au",
 ];
 
-const sonsComplexes = [
+// Les sons à recopier : syllabes de 3 lettres (niveau « complexes »)
+const SONS_COMPLEXES = [
   "ban",
   "van",
   "dan",
@@ -118,16 +120,22 @@ const sonsComplexes = [
   "soi",
 ];
 
+// Durées, en millisecondes
+const DUREE_SECOUSSE = 400; // la case tremble après une mauvaise lettre
+const DUREE_BRAVO = 1000; // « ✓ Bravo ! » reste affiché avant le son suivant
+
 const params = new URLSearchParams(window.location.search);
 const niveau = params.get("niveau");
 const son = document.getElementById("modele");
 const reponse = document.getElementById("reponse");
 const compteur = document.getElementById("compteur");
 let score = 0;
+let minuteurSecousse = null; // pour pouvoir annuler la fin de la secousse
+let minuteurSonSuivant = null; // pour pouvoir annuler le passage au son suivant
 
 let sonActuel = "";
 let sonsRestants =
-  niveau === "complexes" ? [...sonsComplexes] : [...sonsSimples];
+  niveau === "complexes" ? [...SONS_COMPLEXES] : [...SONS_SIMPLES];
 let dernierValide = "";
 
 document.addEventListener("click", () => {
@@ -137,7 +145,7 @@ document.addEventListener("click", () => {
 function nouveauSon() {
   if (sonsRestants.length === 0) {
     sonsRestants =
-      niveau === "complexes" ? [...sonsComplexes] : [...sonsSimples];
+      niveau === "complexes" ? [...SONS_COMPLEXES] : [...SONS_SIMPLES];
   }
   const index = Math.floor(Math.random() * sonsRestants.length);
   sonActuel = sonsRestants[index];
@@ -174,9 +182,10 @@ reponse.addEventListener("input", () => {
     reponse.value = dernierValide;
     reponse.classList.add("invalide");
     majLettres();
-    setTimeout(() => {
+    clearTimeout(minuteurSecousse);
+    minuteurSecousse = setTimeout(() => {
       reponse.classList.remove("invalide");
-    }, 400);
+    }, DUREE_SECOUSSE);
     return;
   }
 
@@ -190,12 +199,12 @@ reponse.addEventListener("input", () => {
     reponse.classList.add("valide");
     score++;
     compteur.textContent = score;
-    setTimeout(() => {
+    minuteurSonSuivant = setTimeout(() => {
       reponse.classList.remove("valide");
       reponse.disabled = false;
       afficherSon();
       reponse.focus();
-    }, 1000);
+    }, DUREE_BRAVO);
   }
 });
 

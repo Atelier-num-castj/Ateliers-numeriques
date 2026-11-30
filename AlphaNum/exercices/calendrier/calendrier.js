@@ -44,6 +44,10 @@ const niveau = parametres.get("niveau") === "mois" ? "mois" : "jour";
 // La liste à travailler, et les mots pour les messages
 const LISTE = niveau === "mois" ? MOIS : JOURS;
 const TOUS_LES_NOMS = niveau === "mois" ? "tous les mois" : "tous les jours";
+const SOUS_TITRE =
+  niveau === "mois"
+    ? "Apprendre les mois de l'année"
+    : "Apprendre les jours de la semaine";
 
 // Les activités déjà réussies sont gardées dans le navigateur (localStorage)
 const CLES = [
@@ -56,6 +60,7 @@ const PAUSE_BRAVO = 1000;
 const DUREE_SECOUSSE = 400;
 
 // ---------- 2. Les éléments de la page ----------
+const sousTitre = document.getElementById("sous-titre");
 const onglets = document.querySelectorAll('[role="tab"]');
 const panneaux = document.querySelectorAll('[role="tabpanel"]');
 const carte = document.getElementById("carte");
@@ -309,6 +314,7 @@ boutonRecommencer.addEventListener("click", () => {
 });
 
 // ---------- 8. Démarrage ----------
+sousTitre.textContent = SOUS_TITRE;
 afficherTexte();
 afficherCoches();
 genererEmplacements();

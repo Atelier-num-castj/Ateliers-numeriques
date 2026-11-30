@@ -40,15 +40,22 @@
       </div>
     </header>
     <main>
-      <p class="consigne"><span aria-hidden="true">🗣️</span> Dis et ⌨️ Écris</p>
+      <div class="instructions">
+        <h3 class="sous-titre">Apprendre à lire et écrire les sons</h3>
+        <div class="trait"></div>
+      </div>
+      <p class="consigne" id="consigne">
+        <span aria-hidden="true">🗣️</span> Dis et
+        <span aria-hidden="true">⌨️</span> Écris
+      </p>
       <div class="modele" id="modele"></div>
       <input
         type="text"
         id="reponse"
+        aria-labelledby="consigne modele"
         autocomplete="off"
         spellcheck="false"
         autofocus
-        aria-label="Écrire le son lu"
       />
       <p class="score">Score : <span class="compteur" id="compteur">0</span></p>
     </main>
