@@ -1,0 +1,132 @@
+/* =========================================================
+   grille.css — exercice « Retrouver une lettre »
+   Chargé APRÈS ../../../styles.css et ../../styles.css
+   ========================================================= */
+
+/* ----- La consigne -----
+   AlphaNum/styles.css écrit .consigne en très gros (3rem) :
+   ici la phrase est plus longue, on la réduit.
+   C'est la lettre cherchée qui doit attirer l'œil. */
+.consigne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1rem; /* sur téléphone, ne touche pas les bords */
+  font-size: 1.4rem;
+}
+
+.consigne span {
+  font-size: 1em; /* la loupe à la taille du texte (pas 5rem) */
+}
+
+/* La lettre à chercher, dans un cadre orange
+   (orange = « à trouver », comme la frise de l'Alphabet) */
+.lettre-cherchee {
+  min-width: 1.6em;
+  padding: 0.1em 0.3em;
+  font-size: 3rem;
+  text-align: center;
+  background: var(--blanc);
+  border: 4px solid var(--orange);
+  border-radius: var(--arrondi);
+}
+
+/* ----- La grille -----
+   --colonnes : le nombre de cases par ligne. grille.js écrit la
+   taille dans data-taille, et c'est ici qu'on choisit le nombre
+   (même idée que le Memory).
+   minmax(0, 70px) : une case fait 70px au plus, mais elle peut
+   rétrécir si l'écran est trop étroit. */
+.grille {
+  --colonnes: 5;
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), minmax(0, 70px));
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0 0.5rem;
+}
+
+.grille[data-taille="moyenne"] {
+  --colonnes: 6;
+}
+
+.grille[data-taille="grande"] {
+  --colonnes: 7;
+}
+
+/* ----- Une case -----
+   C'est un <button> : on peut cliquer, ou utiliser Tab et Entrée.
+   aspect-ratio: 1 : la case reste carrée. */
+.case {
+  position: relative; /* pour placer la coche dans le coin */
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: clamp(1.3rem, 6vw, 2.2rem);
+  font-weight: bold;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.case:hover {
+  background: var(--bleu-pale);
+}
+
+.case:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ----- Bonne ou mauvaise lettre -----
+   grille.js ajoute la classe « bonne » ou « mauvaise » ;
+   elle ne s'enlève jamais. Toute la case prend la couleur,
+   et une coche ✓ ou une croix ✗ apparaît en bas à droite :
+   on voit la différence même sans distinguer le vert du rouge. */
+.case.bonne {
+  background: var(--vert-pale);
+  border-color: var(--vert);
+}
+
+.case.mauvaise {
+  background: var(--rouge-pale);
+  border-color: var(--rouge);
+}
+
+/* La coche : ::after est un élément « en plus » créé par le CSS,
+   posé dans le coin de la case (sans rien ajouter au HTML).
+   Un petit rond plein, avec le signe en blanc dedans. */
+.case.bonne::after,
+.case.mauvaise::after {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  aspect-ratio: 1;
+  font-size: 0.35em; /* em : suit la taille de la lettre */
+  line-height: 1;
+  color: var(--blanc);
+  border-radius: 50%;
+}
+
+.case.bonne::after {
+  content: "✓";
+  background: var(--vert);
+}
+
+.case.mauvaise::after {
+  content: "✗";
+  background: var(--rouge);
+}
+
+/* Une case déjà coloriée ne réagit plus à la souris */
+.case.bonne,
+.case.mauvaise {
+  cursor: default;
+}

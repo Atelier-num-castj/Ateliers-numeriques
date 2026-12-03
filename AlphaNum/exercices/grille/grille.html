@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="./grille.css" />
+    <link
+      rel="shortcut icon"
+      href="../../../assets/logo-CASTJ.png"
+      type="image/x-icon"
+    />
+    <script type="module" src="./grille.js"></script>
+    <title>Retrouver une lettre</title>
+  </head>
+  <body>
+    <header>
+      <img
+        src="../../../assets/Logo-CASTJ-blanc.png"
+        alt="Logo du centre d'animation"
+      />
+      <div class="header-title">
+        <h1>Centre d'animation Saint Jean</h1>
+        <h2>AlphaNum</h2>
+      </div>
+      <div class="bas-header">
+        <nav>
+          <ul>
+            <li>
+              <a href="../../../index.html" class="bouton"
+                >Retour à l'accueil</a
+              >
+            </li>
+            <li>
+              <a href="../../index.html" class="bouton">Retour à l'atelier</a>
+            </li>
+          </ul>
+        </nav>
+        <h3>Retrouver une lettre</h3>
+      </div>
+    </header>
+    <main>
+      <div class="instructions">
+        <h3 class="sous-titre">Apprendre à reconnaître les lettres</h3>
+        <div class="trait"></div>
+      </div>
+
+      <!-- Les réglages, comme dans le Memory -->
+      <div class="option-jeu">
+        <div>
+          <label for="lettres">Lettres&nbsp;:</label>
+          <select id="lettres">
+            <option value="majuscules">Majuscules (A B C)</option>
+            <option value="minuscules">Minuscules (a b c)</option>
+            <option value="melange">Mélange (A a)</option>
+          </select>
+        </div>
+        <div>
+          <label for="taille">Grille&nbsp;:</label>
+          <select id="taille">
+            <option value="petite">Petite (5 × 5)</option>
+            <option value="moyenne">Moyenne (6 × 6)</option>
+            <option value="grande">Grande (7 × 7)</option>
+          </select>
+        </div>
+        <div>
+          <label for="niveau">Niveau&nbsp;:</label>
+          <select id="niveau">
+            <option value="facile">Facile</option>
+            <option value="moyen">Moyen</option>
+            <option value="difficile">Difficile</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- La lettre à chercher (écrite par grille.js) -->
+      <p class="consigne" id="consigne">
+        <span aria-hidden="true">🔍</span> Trouve toutes les lettres&nbsp;:
+        <b class="lettre-cherchee" id="lettre-cherchee"></b>
+      </p>
+
+      <!-- La grille : les cases sont créées par grille.js -->
+      <div class="grille" id="grille"></div>
+
+      <!-- Le score, affiché à la fin -->
+      <p class="score" id="score" role="status"></p>
+      <button type="button" class="bouton" id="nouvelle-grille" hidden>
+        Nouvelle grille
+      </button>
+    </main>
+  </body>
+</html>
