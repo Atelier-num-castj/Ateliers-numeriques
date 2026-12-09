@@ -1,0 +1,287 @@
+/* =========================================================
+   glisser.css — exercice « Glisser-déposer »
+   Chargé APRÈS ../../styles.css (le site)
+   et ../styles.css (la rubrique : onglets, explication,
+   souris, plateau, écran, message)
+   ========================================================= */
+
+/* ---------- 1. Une couleur par niveau ----------
+   Tout élément qui a data-niveau="…" reçoit sa couleur
+   dans la variable --couleur. Ses enfants en héritent :
+   l'onglet, le bouton gauche de la souris, la consigne… */
+[data-niveau="deplacer"] {
+  --couleur: var(--bleu);
+}
+[data-niveau="ranger"] {
+  --couleur: var(--orange);
+}
+[data-niveau="ordinateur"] {
+  --couleur: var(--vert);
+}
+
+/* Les couleurs des poubelles et du faux bureau (propres à cet exercice) */
+.glisser {
+  --tri-verre: #2e8b57;
+  --tri-emballages: #f2c230;
+  --tri-ordures: #8a8f98;
+  --tri-compost: #8b5a2b;
+  --bureau-haut: #1f5fa6;
+  --bureau-bas: #4a9be0;
+}
+
+/* ---------- 2. La page ---------- */
+.glisser {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+/* ---------- 3. La souris ----------
+   Le dessin de base est dans ../styles.css.
+   Ici, on colorie seulement le bouton gauche. */
+.souris .souris-gauche {
+  fill: var(--couleur);
+}
+
+/* ---------- 4. La consigne de l'exercice ---------- */
+.consigne-exercice {
+  margin-bottom: 0.8rem;
+  padding: 0.7rem 1rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: center;
+  background: var(--blanc);
+  border: 3px solid var(--couleur);
+  border-radius: var(--arrondi);
+}
+
+/* ---------- 5. La zone de jeu ---------- */
+/* La zone où on glisse les objets */
+.zone {
+  position: relative; /* les objets et l'écran se placent par rapport à elle */
+  height: min(420px, 60vh);
+  min-height: 340px; /* assez de place pour les poubelles, même sur un petit écran */
+  overflow: hidden; /* un objet ne peut pas sortir de la zone */
+  user-select: none; /* glisser ne sélectionne pas de texte */
+  border-radius: var(--arrondi);
+  background: var(--bleu-pale);
+}
+
+/* Niveau 2 : le ciel, puis le trottoir où sont les poubelles */
+[data-niveau="ranger"] .zone {
+  background: linear-gradient(var(--bleu-pale) 0 55%, #dcd6c8 55%);
+}
+
+/* Niveau 3 : le fond d'écran d'un ordinateur */
+[data-niveau="ordinateur"] .zone {
+  background: linear-gradient(160deg, var(--bureau-haut), var(--bureau-bas));
+}
+
+/* ---------- 6. L'objet et le dépôt ----------
+   glisser.js donne 3 variables à chaque élément :
+   --taille (largeur), --x et --y (position du centre, en %).
+   Chaque élément contient un dessin (.dessin)
+   et parfois son nom écrit dessous (.etiquette). */
+.objet,
+.depot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%; /* le point (x, y) est le CENTRE de l'élément */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: var(--taille);
+  line-height: 1;
+  text-align: center;
+}
+
+.dessin {
+  font-size: calc(var(--taille) * 0.7); /* l'emoji remplit l'élément */
+}
+
+/* Le dessin en image (fichier SVG) : la même taille qu'un emoji */
+img.dessin {
+  width: calc(var(--taille) * 0.7);
+  height: calc(var(--taille) * 0.7);
+}
+
+/* Le nom sous le dessin (« bouteille », « Photos »…) */
+.etiquette {
+  padding: 0.15rem 0.4rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  white-space: nowrap; /* le nom reste sur une ligne */
+  color: var(--encre);
+  background: var(--blanc);
+  border-radius: 6px;
+}
+
+/* Le dépôt rond (niveau 1) : un rond en pointillés, pour montrer « pose ici » */
+.depot.rond {
+  height: var(--taille);
+  background: rgb(255 255 255 / 0.6);
+  border: 4px dashed var(--couleur);
+  border-radius: 50%;
+}
+
+/* La poubelle (niveau 2) : un bac de sa couleur */
+.depot.bac {
+  padding: 0.6rem 0.3rem;
+  background: var(--bac);
+  border: 3px solid rgb(0 0 0 / 0.3);
+  border-radius: 10px 10px 6px 6px;
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.2);
+}
+
+.depot.bac .dessin {
+  font-size: calc(var(--taille) * 0.45);
+}
+
+[data-depot="verre"] {
+  --bac: var(--tri-verre);
+}
+[data-depot="emballages"] {
+  --bac: var(--tri-emballages);
+}
+[data-depot="ordures"] {
+  --bac: var(--tri-ordures);
+}
+[data-depot="compost"] {
+  --bac: var(--tri-compost);
+}
+
+/* L'icône de l'ordinateur (niveau 3) : dossier ou corbeille.
+   Les noms sont écrits en blanc, comme sur un vrai bureau. */
+.depot.icone {
+  padding: 0.3rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+[data-niveau="ordinateur"] .etiquette {
+  color: var(--blanc);
+  background: none;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+
+/* L'objet qu'on survole avec l'objet tenu : il s'éclaire */
+.depot.vise {
+  scale: 1.08;
+  outline: 4px solid var(--blanc);
+  outline-offset: 3px;
+}
+
+.depot.icone.vise {
+  background: rgb(255 255 255 / 0.25);
+  border-color: var(--blanc);
+  outline: none;
+}
+
+/* ---------- 7. L'objet à déplacer ---------- */
+.objet {
+  z-index: 1; /* toujours au-dessus du dépôt */
+  cursor: grab; /* une main ouverte au survol */
+  touch-action: none; /* au doigt : glisser l'objet ne fait pas défiler la page */
+  transition: scale 0.1s;
+}
+
+.objet .dessin {
+  filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.25));
+}
+
+/* Pendant qu'on le tient : main fermée, l'objet grossit
+   et son ombre s'agrandit, comme s'il était soulevé */
+.objet.attrape {
+  z-index: 2; /* au-dessus des autres objets */
+  cursor: grabbing;
+  scale: 1.15;
+}
+
+.objet.attrape .dessin {
+  filter: drop-shadow(0 10px 6px rgb(0 0 0 / 0.3));
+}
+
+/* L'objet va tout seul à sa place (au milieu du dépôt, ou à son départ) :
+   il glisse doucement au lieu de sauter */
+.objet.se-place {
+  transition:
+    left 0.3s ease-out,
+    top 0.3s ease-out,
+    scale 0.3s,
+    opacity 0.3s;
+}
+
+/* Posé dans le dépôt : on ne peut plus le prendre */
+.objet.depose {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Jeté dans la poubelle ou rangé dans le dossier : il rentre dedans
+   (il rapetisse et disparaît) */
+.objet.rentre {
+  scale: 0.3;
+  opacity: 0;
+}
+
+/* ---------- 8. La fenêtre « Bravo » ----------
+   showModal() la place au milieu de l'écran, par-dessus tout le reste.
+   ::backdrop est le voile sombre derrière elle.
+   (Même fenêtre que dans la Molette.) */
+.bravo {
+  max-width: min(90%, 440px);
+  margin: auto;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 3px solid var(--orange);
+  border-radius: 16px;
+}
+
+.bravo::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.bravo h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+}
+
+.bravo p {
+  margin-bottom: 1.2rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* La ligne de crédit des icônes, discrète en bas de la page */
+.credits {
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--texte-leger);
+}
+
+/* ---------- 9. Petits écrans ---------- */
+@media (max-width: 560px) {
+  .consigne-exercice {
+    font-size: 1.05rem;
+  }
+
+  .etiquette {
+    font-size: 0.75rem;
+  }
+}
+
+/* Pour les personnes qui ont réglé leur ordinateur
+   pour avoir moins d'animations : l'objet saute directement */
+@media (prefers-reduced-motion: reduce) {
+  .objet.se-place {
+    transition: none;
+  }
+}

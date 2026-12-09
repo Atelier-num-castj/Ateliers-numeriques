@@ -35,14 +35,14 @@ const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const RESSEMBLANTES = {
   majuscules: [
     ["B", "D", "P", "R"],
-    ["E", "F"],
+    ["E", "F", "B", "K"],
     ["M", "N", "W"],
-    ["N", "H"],
+    ["N", "H", "M", "W"],
     ["O", "Q", "C", "G"],
     ["I", "L", "T", "J"],
     ["U", "V", "Y"],
-    ["K", "X"],
-    ["A", "V"],
+    ["K", "X", "E", "Y"],
+    ["A", "V", "Y"],
     ["S", "Z"],
   ],
   minuscules: [
@@ -51,10 +51,10 @@ const RESSEMBLANTES = {
     ["a", "o", "e", "c"],
     ["i", "j", "l", "t", "f"],
     ["v", "w", "y"],
-    ["n", "r"],
-    ["g", "q", "y"],
-    ["h", "k"],
-    ["k", "x"],
+    ["n", "r", "m", "v", "h"],
+    ["g", "q", "y", "j"],
+    ["h", "k", "b", "d", "n"],
+    ["k", "x", "h"],
     ["s", "z"],
   ],
 };
@@ -63,6 +63,12 @@ const RESSEMBLANTES = {
 // le I majuscule et le l minuscule. En mode mélange, on ne met jamais
 // l'une dans la grille quand on cherche l'autre.
 const JUMELLES = { I: "l", l: "I" };
+
+// Le plafond : une même lettre ressemblante n'est jamais mise plus de
+// PLAFOND_RESSEMBLANTE fois le nombre de lettres à trouver.
+// Ex. 7 S à trouver et un plafond de 2 → 14 Z au maximum.
+// Évite une grille remplie d'une seule lettre (S et Z n'ont qu'une ressemblante).
+const PLAFOND_RESSEMBLANTE = 2;
 
 // ---------- 2. Le tirage de la grille ----------
 
@@ -131,6 +137,16 @@ function tirerGrille(mode, taille, niveau) {
   const nombreAutresCases = cote * cote - aTrouver;
   const nombreRessemblantes = Math.round(nombreAutresCases * partRessemblantes);
 
+  // Les ressemblantes : on prépare un « sac » où chaque ressemblante est
+  // mise autant de fois que le plafond, on le mélange, et on pioche dedans.
+  // S'il n'y a pas assez de lettres dans le sac, on en prend moins :
+  // les lettres « autres » complèteront.
+  const plafond = PLAFOND_RESSEMBLANTE * aTrouver;
+  const sac = panierRessemblantes.flatMap((ressemblante) =>
+    Array(plafond).fill(ressemblante),
+  );
+  const ressemblantes = melanger(sac).slice(0, nombreRessemblantes);
+
   // On remplit la grille, puis on mélange.
   // Array.from({ length: n }, …) fabrique une liste de n éléments.
   // i % lettresATrouver.length : en mode mélange, on alterne B, b, B, b…
@@ -139,10 +155,8 @@ function tirerGrille(mode, taille, niveau) {
       { length: aTrouver },
       (_, i) => lettresATrouver[i % lettresATrouver.length],
     ),
-    ...Array.from({ length: nombreRessemblantes }, () =>
-      auHasard(panierRessemblantes),
-    ),
-    ...Array.from({ length: nombreAutresCases - nombreRessemblantes }, () =>
+    ...ressemblantes,
+    ...Array.from({ length: nombreAutresCases - ressemblantes.length }, () =>
       auHasard(panierAutres),
     ),
   ];

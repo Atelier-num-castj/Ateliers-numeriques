@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apprendre à glisser-déposer</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="./glisser.css" />
+    <link
+      rel="shortcut icon"
+      href="../../assets/logo-CASTJ.png"
+      type="image/x-icon"
+    />
+    <script type="module" src="./glisser.js"></script>
+  </head>
+  <body>
+    <header>
+      <img
+        src="../../assets/Logo-CASTJ-blanc.png"
+        alt="Logo du centre d'animation"
+      />
+      <div class="header-title">
+        <h1>Centre d'animation Saint Jean</h1>
+        <h2>Découvrir l'ordinateur</h2>
+      </div>
+      <div class="bas-header">
+        <nav>
+          <ul>
+            <li>
+              <a href="../../index.html" class="bouton">Retour à l'accueil</a>
+            </li>
+            <li>
+              <a href="../index.html" class="bouton">Retour à l'atelier</a>
+            </li>
+          </ul>
+        </nav>
+        <h3>Glisser-déposer</h3>
+      </div>
+    </header>
+
+    <!-- data-niveau (deplacer, ranger, ordinateur) est donné par glisser.js :
+         il choisit la couleur du niveau (--couleur) et le décor de la zone -->
+    <main class="glisser" id="page">
+      <div class="instructions">
+        <h3 class="sous-titre">Apprendre à déplacer un objet avec la souris</h3>
+        <div class="trait"></div>
+      </div>
+
+      <!-- Les niveaux : créés par glisser.js -->
+      <ol class="niveaux" id="niveaux" aria-label="Les niveaux"></ol>
+
+      <!-- L'explication : la même pour les 3 niveaux, écrite ici.
+           <details> se replie et se déplie tout seul, sans JS. -->
+      <details class="explication" open>
+        <summary>
+          <!-- Seul le bouton gauche est colorié (voir glisser.css) -->
+          <svg class="souris" viewBox="0 0 86 120" aria-hidden="true">
+            <rect
+              class="souris-corps"
+              x="6"
+              y="6"
+              width="74"
+              height="108"
+              rx="37"
+            />
+            <path class="souris-gauche" d="M6 46V43a37 37 0 0 1 37-37v40z" />
+            <path class="souris-droit" d="M80 46V43A37 37 0 0 0 43 6v40z" />
+          </svg>
+          <h4>Glisser-déposer</h4>
+          <span class="consigne-texte">
+            Mets la souris sur l'objet. <strong>Appuie</strong> sur le bouton
+            gauche et <strong>garde-le enfoncé</strong>.
+            <strong>Déplace</strong> la souris, puis <strong>lâche</strong> le
+            bouton au bon endroit.
+          </span>
+          <span class="replier"></span>
+        </summary>
+
+        <div class="explication-detail">
+          <h5>À quoi ça sert&nbsp;?</h5>
+          <ul class="usages">
+            <li>
+              <span class="picto" aria-hidden="true">📁</span>
+              <span>Ranger un <strong>fichier</strong> dans un
+                <strong>dossier</strong></span>
+            </li>
+            <li>
+              <span class="picto" aria-hidden="true">🗑️</span>
+              <span>Mettre un fichier à la <strong>corbeille</strong></span>
+            </li>
+            <li>
+              <span class="picto" aria-hidden="true">📎</span>
+              <span>Ajouter une <strong>pièce jointe</strong> dans un mail</span>
+            </li>
+            <li>
+              <span class="picto" aria-hidden="true">🖥️</span>
+              <span>Déplacer une <strong>fenêtre</strong> sur l'écran</span>
+            </li>
+          </ul>
+          <p class="astuce">
+            <strong>💡 Astuce&nbsp;:</strong> ne lâche pas le bouton trop tôt.
+            Si l'objet revient à sa place, ce n'est pas grave&nbsp;:
+            recommence.
+          </p>
+          <p class="mobile">
+            📱 Sur un téléphone ou une tablette&nbsp;: pose le doigt sur
+            l'objet, fais-le glisser sans lever le doigt, puis lève le doigt au
+            bon endroit.
+          </p>
+        </div>
+      </details>
+
+      <!-- Le plateau de jeu -->
+      <section class="plateau">
+        <div class="barre-manche">
+          <p id="manche"></p>
+        </div>
+
+        <!-- La consigne de l'exercice, au-dessus du jeu : remplie par glisser.js -->
+        <p class="consigne-exercice" id="consigne" hidden></p>
+
+        <!-- La zone où on glisse les objets -->
+        <div class="zone" id="zone">
+          <!-- L'écran affiché entre deux exercices (début, fin…) -->
+          <div class="ecran" id="ecran">
+            <h3 id="ecran-titre"></h3>
+            <p id="ecran-texte"></p>
+            <div class="ecran-boutons">
+              <button type="button" class="bouton" id="ecran-bouton"></button>
+              <!-- Lien vers l'activité suivante : affiché seulement à la fin du jeu -->
+              <a
+                class="bouton"
+                id="activite-suivante"
+                href="../copier_coller/intro.html"
+                hidden
+                >Activité suivante →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <p class="message" id="message" role="status"></p>
+      </section>
+
+      <!-- La fenêtre « Bravo », à la fin de chaque exercice -->
+      <dialog class="bravo" id="bravo" aria-labelledby="bravo-titre">
+        <h3 id="bravo-titre">Bravo&nbsp;! 🎉</h3>
+        <p id="bravo-texte"></p>
+        <button type="button" class="bouton" id="bravo-bouton"></button>
+      </dialog>
+
+      <!-- La licence des icônes Twemoji demande de citer leur auteur -->
+      <p class="credits">
+        Icônes des déchets&nbsp;:
+        <a href="https://github.com/jdecked/twemoji">Twemoji</a>, licence
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.
+      </p>
+    </main>
+  </body>
+</html>
